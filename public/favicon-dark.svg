@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>kil.dev</title>
+  <rect width="64" height="64" rx="15" fill="#142c40" />
+  <path fill="none" stroke="#70d6ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
+    d="M18 13h-1c-4 0-6 2.5-6 6.5V26c0 3-1.5 5-5 6 3.5 1 5 3 5 6v6.5c0 4 2 6.5 6 6.5h1M46 13h1c4 0 6 2.5 6 6.5V26c0 3 1.5 5 5 6-3.5 1-5 3-5 6v6.5c0 4-2 6.5-6 6.5h-1" />
+  <path fill="#e9f8ff" d="M23 17h6v16l8-8h7l-10 11 10 11h-8l-7-8v8h-6z" />
+</svg>
