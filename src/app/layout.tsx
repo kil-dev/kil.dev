@@ -18,7 +18,18 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://kil.dev'),
   title: 'Kilian Tyler | Site Reliability Engineer',
   description: 'Kilian Tyler is a Site Reliability Engineer',
-  icons: [{ rel: 'icon', url: '/favicon.ico' }],
+  icons: [
+    { rel: 'icon', url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+    { rel: 'icon', url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+    // Offer a dark icon directly to browsers that ignore media queries inside SVG favicons.
+    {
+      rel: 'icon',
+      url: '/favicon-dark.svg',
+      type: 'image/svg+xml',
+      sizes: 'any',
+      media: '(prefers-color-scheme: dark)',
+    },
+  ],
   openGraph: {
     title: 'Kilian Tyler | Site Reliability Engineer',
     description: 'Check out my website! It has achievements.',
@@ -55,7 +66,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${notoSans.variable} ${vt323.variable}`}
       suppressHydrationWarning>
       <head>

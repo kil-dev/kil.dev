@@ -4,6 +4,7 @@ import { SnakeGameConvexProvider } from '@/components/providers/convex-provider'
 import { useKonamiAnimation } from '@/components/providers/konami-animation-provider'
 import { PAGE_GUTTER } from '@/components/ui/page-shell'
 import dynamic from 'next/dynamic'
+import { useEffect } from 'react'
 import { HeroContent } from './hero/hero-content'
 import { ProfileImage } from './hero/profile-image'
 
@@ -13,6 +14,31 @@ const BackgroundSnakeGame = dynamic(() => import('./background-snake-game').then
 
 export function HomeContent({ children }: { children?: React.ReactNode }) {
   const { startCrtAnimation } = useKonamiAnimation()
+
+  useEffect(() => {
+    const initialHash = globalThis.location.hash
+    const root = document.documentElement
+    let frame = 0
+
+    function completeInitialScroll() {
+      frame = requestAnimationFrame(() => {
+        // Finish the initial anchor jump before smooth scrolling can carry it past the section.
+        if (globalThis.location.hash === initialHash) {
+          document.getElementById(initialHash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+        }
+        root.dataset.scrollBehavior = 'smooth'
+      })
+    }
+
+    if (document.readyState === 'complete') completeInitialScroll()
+    else globalThis.addEventListener('load', completeInitialScroll, { once: true })
+
+    return () => {
+      globalThis.removeEventListener('load', completeInitialScroll)
+      cancelAnimationFrame(frame)
+      delete root.dataset.scrollBehavior
+    }
+  }, [])
 
   return (
     <>

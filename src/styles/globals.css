@@ -57,7 +57,7 @@ html {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html[data-scroll-behavior='smooth'] {
     scroll-behavior: smooth;
   }
 }
