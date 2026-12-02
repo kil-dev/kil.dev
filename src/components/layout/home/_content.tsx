@@ -4,6 +4,7 @@ import { SnakeGameConvexProvider } from '@/components/providers/convex-provider'
 import { useKonamiAnimation } from '@/components/providers/konami-animation-provider'
 import { PAGE_GUTTER } from '@/components/ui/page-shell'
 import dynamic from 'next/dynamic'
+import { useLayoutEffect } from 'react'
 import { HeroContent } from './hero/hero-content'
 import { ProfileImage } from './hero/profile-image'
 
@@ -13,6 +14,11 @@ const BackgroundSnakeGame = dynamic(() => import('./background-snake-game').then
 
 export function HomeContent({ children }: { children?: React.ReactNode }) {
   const { startCrtAnimation } = useKonamiAnimation()
+
+  useLayoutEffect(() => {
+    // A legacy section redirect can leave the viewport on Home until the sections mount.
+    document.getElementById(globalThis.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
 
   return (
     <>
