@@ -51,16 +51,16 @@ export const projects: Project[] = [
     imageAlt: 'The Kanvil logo, a white anvil on blue',
   },
   {
-    id: 't3-factory',
-    title: 'T3 Factory',
+    id: 'forge',
+    title: 'Forge',
     description:
       'Turns a ready Kanvil ticket into a coding run in T3 Code: it picks the work, matches it to a model and starts it.',
     tags: ['TypeScript'],
-    repo: 'https://github.com/MaudeCode/t3-factory',
+    repo: 'https://github.com/MaudeCode/forge',
     year: 2026,
     status: 'wip',
-    imageSrc: Projects.T3Factory,
-    imageAlt: 'The T3 Factory icon, a factory on green',
+    imageSrc: Projects.Forge,
+    imageAlt: 'The Forge icon, a factory on green',
   },
   {
     id: 'kubernetes',
